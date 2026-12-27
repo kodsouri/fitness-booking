@@ -17,35 +17,80 @@ public class AdminClassServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+        show(req, resp);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        String action = String.valueOf(req.getParameter("action"));
+        if (action.equals("create")) {
+            create(req, resp);
+            return;
+        }
+        boolean ok;
+        try {
+            ok = switch (action) {
+                case "capacity" -> admin.changeCapacity(
+                        Long.valueOf(req.getParameter("id")),
+                        Integer.parseInt(req.getParameter("capacity")));
+                case "delete" -> admin.delete(Long.valueOf(req.getParameter("id")));
+                default -> false;
+            };
+        } catch (NumberFormatException e) {
+            ok = false;
+        }
+        resp.sendRedirect(req.getContextPath() + "/admin/classes?ok=" + ok);
+    }
+
+    private void create(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        String title = req.getParameter("title");
+        LocalDateTime startsAt = date(req.getParameter("startsAt"));
+        Integer duration = integer(req.getParameter("duration"));
+        Integer capacity = integer(req.getParameter("capacity"));
+        Long room = id(req.getParameter("room"));
+        Long instructor = id(req.getParameter("instructor"));
+
+        var errors = admin.validate(title, startsAt, duration, capacity, room, instructor);
+        if (errors.isEmpty()) {
+            boolean ok = admin.create(title, startsAt, duration, capacity, room, instructor);
+            resp.sendRedirect(req.getContextPath() + "/admin/classes?ok=" + ok);
+            return;
+        }
+        req.setAttribute("errors", errors);
+        show(req, resp);
+    }
+
+    private void show(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
         req.setAttribute("classes", classes.upcoming());
         req.setAttribute("rooms", admin.rooms());
         req.setAttribute("instructors", admin.instructors());
         req.getRequestDispatcher("/WEB-INF/views/admin-classes.jsp").forward(req, resp);
     }
 
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
-            throws IOException {
-        boolean ok;
+    private static Integer integer(String value) {
         try {
-            ok = switch (String.valueOf(req.getParameter("action"))) {
-                case "create" -> admin.create(req.getParameter("title"),
-                        LocalDateTime.parse(String.valueOf(req.getParameter("startsAt"))),
-                        number(req, "duration"), number(req, "capacity"),
-                        Long.valueOf(req.getParameter("room")),
-                        Long.valueOf(req.getParameter("instructor")));
-                case "capacity" -> admin.changeCapacity(
-                        Long.valueOf(req.getParameter("id")), number(req, "capacity"));
-                case "delete" -> admin.delete(Long.valueOf(req.getParameter("id")));
-                default -> false;
-            };
-        } catch (NumberFormatException | DateTimeParseException e) {
-            ok = false;
+            return Integer.valueOf(value);
+        } catch (NumberFormatException e) {
+            return null;
         }
-        resp.sendRedirect(req.getContextPath() + "/admin/classes?ok=" + ok);
     }
 
-    private int number(HttpServletRequest req, String name) {
-        return Integer.parseInt(req.getParameter(name));
+    private static Long id(String value) {
+        try {
+            return Long.valueOf(value);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private static LocalDateTime date(String value) {
+        try {
+            return value == null ? null : LocalDateTime.parse(value);
+        } catch (DateTimeParseException e) {
+            return null;
+        }
     }
 }

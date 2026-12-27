@@ -15,15 +15,26 @@ public class RoomServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        req.setAttribute("rooms", service.list());
-        req.getRequestDispatcher("/WEB-INF/views/rooms.jsp").forward(req, resp);
+        show(req, resp);
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
-            throws IOException {
-        req.setCharacterEncoding("UTF-8");
-        boolean ok = service.create(req.getParameter("name"));
-        resp.sendRedirect(req.getContextPath() + "/rooms" + (ok ? "" : "?error=1"));
+            throws ServletException, IOException {
+        String name = req.getParameter("name");
+        var errors = service.validate(name);
+        if (errors.isEmpty()) {
+            service.create(name);
+            resp.sendRedirect(req.getContextPath() + "/rooms");
+            return;
+        }
+        req.setAttribute("errors", errors);
+        show(req, resp);
+    }
+
+    private void show(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+        req.setAttribute("rooms", service.list());
+        req.getRequestDispatcher("/WEB-INF/views/rooms.jsp").forward(req, resp);
     }
 }

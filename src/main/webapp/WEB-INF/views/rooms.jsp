@@ -4,11 +4,11 @@
 <%@ include file="nav.jsp" %>
 <main class="card">
     <h1>Salles</h1>
-    <c:if test="${param.error == '1'}"><p class="error">Nom vide ou déjà utilisé.</p></c:if>
     <c:if test="${param.ok == 'false'}"><p class="error">Refusé : nom invalide, ou salle utilisée par un cours.</p></c:if>
     <form method="post" action="${pageContext.request.contextPath}/rooms">
         <input type="hidden" name="csrf" value="${userSession.csrfToken}">
-        <input name="name" placeholder="Nom de la salle" required>
+        <p><input name="name" placeholder="Nom de la salle" value="<c:out value='${param.name}'/>">
+            <c:out value="${errors.name}"/></p>
         <button>Ajouter</button>
     </form>
     <table>

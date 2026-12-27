@@ -55,5 +55,5 @@ In production these accounts use `FITNESS_SEED_PASSWORD`.
 
 ## Known limitations
 - No self-registration or account management.
-- Field-level error messages only on the instructor form.
+- Field-level error messages on the create forms only (not on rename, capacity or edit).
 - The booking API does not return the booking id.
