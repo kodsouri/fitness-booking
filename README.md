@@ -13,6 +13,23 @@ It runs on WildFly 42 with H2 in development and PostgreSQL in production.
 | INSTRUCTOR | see the roster of their classes |
 | ADMIN | manage rooms, classes, instructors |
 
+## Request path
+```mermaid
+flowchart LR
+    B[Browser] --> F[AuthFilter] --> S[Servlets] --> E[EJB services]
+    S --> J[JSP views]
+    C[API client] --> R[JAX-RS resources] --> E
+    E --> P[Repositories] --> D[(H2 / PostgreSQL)]
+```
+
+## Main classes
+- **model:** User, Instructor, Room, FitnessClass, Booking, WaitlistEntry, Role, BookingStatus
+- **repository:** data access; the only layer that uses `EntityManager`
+- **service:** AuthService, BookingService, ClassService, ClassAdminService, EditService, InstructorService, RoomService, RosterService, DataSeeder
+- **web:** one servlet per flow
+- **api:** AuthResource, ClassResource, BookingResource, ApiSecurity, BadJsonMapper
+- **security:** AuthFilter, UserSession, PasswordHasher, CookieSecurityListener
+
 ## Run in development (H2)
 1. `mvnw.cmd clean package`
 2. Deploy `target/fitness-booking-1.0-SNAPSHOT.war` to WildFly 42.
@@ -29,16 +46,16 @@ It runs on WildFly 42 with H2 in development and PostgreSQL in production.
 ## Tests
 `mvnw.cmd test` (17 tests)
 
-- `WaitlistPromotionTest`: a cancellation promotes the first waitlisted member (H2).
+- `WaitlistPromotionTest`: a cancellation promotes the first waitlisted member and shifts the queue (H2).
 - `ConcurrentCancelTest`: two simultaneous cancellations promote two different members.
 - `ClassAdminServiceTest`: capacity and deletion rules, with Mockito.
 - `ClassResourceTest`: status codes of the REST resource, with Mockito.
 
 ## Scopes
-- `@Stateless`: business services, pooled, one transaction per call.
-- `@SessionScoped`: `UserSession` keeps the logged-in user between requests.
-- `@Singleton @Startup`: `DataSeeder` runs once at startup.
-- `@RequestScoped`: REST resources, one instance per request.
+- `@Stateless` services: they keep no data between calls; one transaction per call.
+- `@SessionScoped` `UserSession`: login state belongs to one user's session.
+- `@Singleton @Startup` `DataSeeder`: seeding must happen only once, at startup.
+- `@RequestScoped` REST resources: one instance per request.
 
 ## API
 See `docs/api.md` and `docs/requests.http`.
