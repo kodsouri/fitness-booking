@@ -8,6 +8,8 @@
         <cookie-config>
             <http-only>true</http-only>
         </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+
     </session-config>
 
     <error-page><error-code>400</error-code><location>/WEB-INF/views/error.jsp</location></error-page>
