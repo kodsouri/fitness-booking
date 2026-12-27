@@ -4,7 +4,7 @@
 - [x] PostgreSQL is used in production
 - [x] Schema is validated, not updated (`db/schema.sql` + `validate`)
 - [x] WAR deployed on a clean WildFly server
-- [ ] Session cookie is HttpOnly and Secure (checked in the browser)
+- [x] Session cookie is HttpOnly and Secure (checked in the browser)
 - [x] Logout invalidates the session
 - [x] Passwords hashed with BCrypt, cost 10 or more
 - [x] No stack trace shown to users
