@@ -9,12 +9,12 @@ Dates: see `git log`.
 
 | Task | What I asked | What the AI gave | What I changed | What I learned |
 |---|---|---|---|---|
-| Structure and setup | How to build the project | Layers, pom.xml, configuration | | |
-| Domain and repositories | Complete code | Entities, JPA repositories | | |
-| Services and web layer | Complete code | EJB services, servlets, JSP, CSS | | |
-| Security | Complete code | Filter, BCrypt, CSRF, cookie listener | | |
-| REST API | Complete code | Resources, DTOs, error mapper | | |
-| Tests | Complete code | Test classes | | |
-| Production | Step-by-step commands | PostgreSQL profile, schema, WildFly setup | | |
-| Documentation | Complete text | README, docs, checklist | | |
-| Debugging | Error logs | Explanations and fixes | | |
+| Structure and setup | How to build the project | Layers, pom.xml, configuration | Pasted as given | To review |
+| Domain and repositories | Complete code | Entities, JPA repositories | Pasted as given | To review |
+| Services and web layer | Complete code | EJB services, servlets, JSP, CSS | Pasted as given | To review |
+| Security | Complete code | Filter, BCrypt, CSRF, cookie listener | Pasted as given | To review |
+| REST API | Complete code | Resources, DTOs, error mapper | Pasted as given | To review |
+| Tests | Complete code | Test classes | Pasted as given | To review |
+| Production | Step-by-step commands | PostgreSQL profile, schema, WildFly setup | Pasted as given | To review |
+| Documentation | Complete text | README, docs, checklist | Pasted as given | To review |
+| Debugging | Error logs | Explanations and fixes | Pasted as given | To review |
