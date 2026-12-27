@@ -1,0 +1,62 @@
+@base = http://localhost:8080/fitness-booking-1.0-SNAPSHOT/api
+
+### 1. Not logged in -> 401
+# @no-cookie-jar
+GET {{base}}/classes
+
+### 2. Login member -> 200
+POST {{base}}/login
+Content-Type: application/json
+
+{"email": "member@fitness.test", "password": "Member123!"}
+
+> {% client.global.set("csrf", response.body.csrfToken); %}
+
+### 3. List classes -> 200
+GET {{base}}/classes
+
+> {% client.global.set("yoga", response.body.find(c => c.title === "Yoga").id); %}
+
+### 4. Bad date -> 400
+GET {{base}}/classes?date=abc
+
+### 5. Book Yoga (capacity 1) -> 201
+POST {{base}}/classes/{{yoga}}/bookings
+X-CSRF-Token: {{csrf}}
+
+### 6. Login member2 -> 200
+POST {{base}}/login
+Content-Type: application/json
+
+{"email": "member2@fitness.test", "password": "Member123!"}
+
+> {% client.global.set("csrf", response.body.csrfToken); %}
+
+### 7. Class full -> 409
+POST {{base}}/classes/{{yoga}}/bookings
+X-CSRF-Token: {{csrf}}
+
+### 8. Join waitlist -> 201
+POST {{base}}/classes/{{yoga}}/waitlist
+X-CSRF-Token: {{csrf}}
+
+### 9. Login member again
+POST {{base}}/login
+Content-Type: application/json
+
+{"email": "member@fitness.test", "password": "Member123!"}
+
+> {% client.global.set("csrf", response.body.csrfToken); %}
+
+### 10. Cancel own booking -> 204 (id 1 = first booking after a redeploy)
+DELETE {{base}}/bookings/1
+X-CSRF-Token: {{csrf}}
+
+### 11. Login coach
+POST {{base}}/login
+Content-Type: application/json
+
+{"email": "coach@fitness.test", "password": "Coach123!"}
+
+### 12. Roster -> 200 (member2 promoted from the waitlist)
+GET {{base}}/classes/{{yoga}}/roster
