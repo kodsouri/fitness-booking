@@ -9,7 +9,23 @@
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <app.profile>dev</app.profile>
+        <db.jndi>java:jboss/datasources/ExampleDS</db.jndi>
+        <db.schema>drop-and-create</db.schema>
+        <db.showsql>true</db.showsql>
     </properties>
+
+    <profiles>
+        <profile>
+            <id>prod</id>
+            <properties>
+                <app.profile>prod</app.profile>
+                <db.jndi>java:jboss/datasources/FitnessDS</db.jndi>
+                <db.schema>validate</db.schema>
+                <db.showsql>false</db.showsql>
+            </properties>
+        </profile>
+    </profiles>
 
     <dependencies>
         <dependency><groupId>org.eclipse</groupId><artifactId>yasson</artifactId><version>3.0.4</version><scope>test</scope></dependency>
@@ -25,6 +41,9 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource><directory>src/main/resources</directory><filtering>true</filtering></resource>
+        </resources>
         <plugins>
             <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
             <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version></plugin>

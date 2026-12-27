@@ -1,19 +1,11 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
-  <persistence-unit name="testPU" transaction-type="RESOURCE_LOCAL">
-    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
-    <class>tn.fitness.fitnessbooking.model.User</class>
-    <class>tn.fitness.fitnessbooking.model.Instructor</class>
-    <class>tn.fitness.fitnessbooking.model.Room</class>
-    <class>tn.fitness.fitnessbooking.model.FitnessClass</class>
-    <class>tn.fitness.fitnessbooking.model.Booking</class>
-    <class>tn.fitness.fitnessbooking.model.WaitlistEntry</class>
+  <persistence-unit name="fitnessPU">
+    <jta-data-source>${db.jndi}</jta-data-source>
     <properties>
-      <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
-      <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:unit"/>
-      <property name="jakarta.persistence.jdbc.user" value="sa"/>
-      <property name="jakarta.persistence.jdbc.password" value=""/>
-      <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+      <property name="jakarta.persistence.schema-generation.database.action" value="${db.schema}"/>
+      <property name="hibernate.show_sql" value="${db.showsql}"/>
+      <property name="hibernate.jpa.compliance.query" value="false"/>
     </properties>
   </persistence-unit>
 </persistence>
