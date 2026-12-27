@@ -7,7 +7,7 @@
 - [ ] Session cookie is HttpOnly and Secure (checked in the browser)
 - [x] Logout invalidates the session
 - [x] Passwords hashed with BCrypt, cost 10 or more
-- [ ] No stack trace shown to users
+- [x] No stack trace shown to users
 - [x] Test accounts documented; in production they use `FITNESS_SEED_PASSWORD`
 - [x] Backup and restore steps written
 
