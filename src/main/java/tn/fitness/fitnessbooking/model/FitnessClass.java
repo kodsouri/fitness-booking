@@ -42,5 +42,15 @@ public class FitnessClass {
     public int getCapacity() { return capacity; }
     public Room getRoom() { return room; }
     public Instructor getInstructor() { return instructor; }
+
     public void setCapacity(int capacity) { this.capacity = capacity; }
+
+    public void update(String title, LocalDateTime startsAt, int durationMin,
+                       Room room, Instructor instructor) {
+        this.title = title;
+        this.startsAt = startsAt;
+        this.durationMin = durationMin;
+        this.room = room;
+        this.instructor = instructor;
+    }
 }

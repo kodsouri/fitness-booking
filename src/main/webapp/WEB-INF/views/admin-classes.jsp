@@ -30,7 +30,7 @@
         <tr><th>Cours</th><th>Date</th><th>Capacité</th><th></th></tr>
         <c:forEach var="fc" items="${classes}">
             <tr>
-                <td><c:out value="${fc.title}"/></td>
+                <td><a href="${pageContext.request.contextPath}/admin/class-edit?id=${fc.id}"><c:out value="${fc.title}"/></a></td>
                 <td>${fc.startsAt}</td>
                 <td>
                     <form method="post">
