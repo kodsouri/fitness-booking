@@ -17,3 +17,4 @@ ran it, and reported errors, which the AI helped me fix.
 | 12-27 | Production | Step-by-step commands | PostgreSQL profile, schema, WildFly setup | Ran the commands | To review |
 | 12-27 | Documentation | Complete text | README, docs, checklist | Pasted as given | To review |
 | 12-25 to 12-27 | Debugging | Error logs | Explanations and fixes | Applied the fixes | To review |
+| 12-28 | UI styling | Asked for nicer CSS and an illustrated login page | style.css and fitness.svg illustration | Pasted as given | To review |
