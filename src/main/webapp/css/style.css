@@ -1,59 +1,58 @@
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:"Segoe UI",system-ui,sans-serif;color:#1e293b;
-    background:linear-gradient(180deg,#eef2ff 0,#f8fafc 320px) fixed}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",system-ui,sans-serif;color:#1e2a4a;background:linear-gradient(180deg,#e8eeff 0,#f8faff 320px) fixed}
 
-nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 28px;color:#fff;
-    background:linear-gradient(90deg,#0f172a,#312e81);box-shadow:0 4px 20px #0f172a33}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 28px;background:#fff;box-shadow:0 4px 20px #1e2a4a14}
 nav b{margin-right:auto;font-size:22px;letter-spacing:.5px}
-nav b::before{content:"🏋️ "}
-nav a{color:#e2e8f0;text-decoration:none;padding:8px 14px;border-radius:999px;transition:.2s}
-nav a:hover{background:#ffffff1f;color:#fff}
-nav span{margin:0 8px;padding:6px 14px;border:1px solid #ffffff40;border-radius:999px;font-size:14px}
+nav b::before{content:"";display:inline-block;width:34px;height:34px;margin-right:10px;vertical-align:middle;border-radius:10px;background:#3b5bdb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12'/%3E%3C/svg%3E") center/24px no-repeat}
+nav a{color:#46527a;text-decoration:none;padding:8px 14px;border-radius:999px;transition:.2s}
+nav a:hover{background:#e8eeff;color:#2643b8}
+nav span{margin:0 8px;padding:6px 14px;border:1px solid #c5d2fa;border-radius:999px;font-size:14px}
 nav form{margin:0}
 
 main{max-width:980px;margin:36px auto;padding:0 16px}
-.card{background:#fff;border-radius:18px;padding:30px;border:1px solid #e2e8f0;
-    box-shadow:0 12px 36px #1e293b14;overflow-x:auto}
+.card{background:#fff;border-radius:18px;padding:30px;border:1px solid #e2e8f8;box-shadow:0 12px 36px #1e2a4a14;overflow-x:auto}
 h1{margin:0 0 22px;font-size:28px}
-main h1::after{content:"";display:block;width:56px;height:4px;margin-top:8px;border-radius:4px;
-    background:linear-gradient(90deg,#6366f1,#a855f7)}
-a{color:#4f46e5;font-weight:600}
+main h1::after{content:"";display:block;width:56px;height:4px;margin-top:8px;border-radius:4px;background:linear-gradient(90deg,#3b5bdb,#f59f00)}
+a{color:#2643b8;font-weight:600}
 
-input,select{padding:11px 14px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff;transition:.2s}
-input:focus,select:focus{outline:0;border-color:#6366f1;box-shadow:0 0 0 4px #6366f126}
+input,select{padding:11px 16px;border:1px solid #c9d3ee;border-radius:12px;font:inherit;background:#fff;transition:.2s}
+input:focus,select:focus{outline:0;border-color:#3b5bdb;box-shadow:0 0 0 4px #3b5bdb26}
 main p{margin:10px 0}
 main p input,main p select{width:280px;max-width:100%;margin-right:10px}
 
-button{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border:0;border-radius:10px;
-    padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 4px 12px #4f46e533;transition:.2s}
-button:hover{transform:translateY(-2px);box-shadow:0 8px 18px #4f46e54d}
+button{background:#3b5bdb;color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 4px 12px #2643b833;transition:.2s}
+button:hover{background:#2643b8;transform:translateY(-2px)}
 button[value="delete"],form:has(input[value="delete"]) button{background:#fee2e2;color:#b91c1c;box-shadow:none}
 
 table{width:100%;border-collapse:collapse;margin-top:22px}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#64748b;background:#f8fafc}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #e2e8f0}
-tr:hover td{background:#eef2ff}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#64709a;background:#f8faff}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #e2e8f8}
+tr:hover td{background:#f1f4ff}
 td form{margin:0}
 
 ol{padding:0;list-style-position:inside}
-li{padding:12px 16px;margin-bottom:8px;background:#f8fafc;border-radius:10px;border-left:4px solid #6366f1}
+li{padding:12px 16px;margin-bottom:8px;background:#f8faff;border-radius:10px;border-left:4px solid #3b5bdb}
 
 .error{background:#fef2f2;color:#991b1b;padding:12px 16px;border-radius:10px;border-left:4px solid #dc2626}
 
-body:has(.login){background:linear-gradient(135deg,#0f172a,#312e81 55%,#6366f1) fixed}
-.login{max-width:380px;margin:12vh auto;padding:40px 32px;box-shadow:0 24px 60px #0006}
-.login h1{text-align:center;font-size:34px}
-.login h1::before{content:"🏋️ "}
+/* page login */
+body:has(.login){background:#fff url("fitness.svg") left 4% center/min(58vw,760px) no-repeat fixed}
+.login{width:360px;max-width:calc(100% - 32px);margin:14vh 7% 0 auto;padding:38px 32px;box-shadow:0 20px 50px #1e2a4a24}
+.login h1{text-align:center;font-size:32px}
+.login h1::before{content:"";display:block;width:68px;height:68px;margin:0 auto 14px;border-radius:20px;background:#3b5bdb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12'/%3E%3C/svg%3E") center/44px no-repeat}
 .login input{width:100%;margin-bottom:14px}
 .login button{width:100%;padding:13px}
 
+@media(max-width:1000px){
+    body:has(.login){background:#fff url("fitness.svg") left 1% center/52vw no-repeat fixed}
+    .login{width:42vw;min-width:280px;margin:14vh 3% 0 auto;padding:30px 22px}
+}
+@media(max-width:620px){
+    body:has(.login){display:flow-root;padding-bottom:85vw;background:#fff url("fitness.svg") bottom center/100% no-repeat}
+    .login{width:auto;min-width:0;margin:24px 16px 0}
+}
 @media(max-width:600px){
     nav{padding:10px 14px}
     .card{padding:20px}
     th,td{padding:10px 8px}
-    /* logo */
-    .login h1::before{content:"";display:block;width:72px;height:72px;margin:0 auto 14px;border-radius:20px;
-        background:#4f46e5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12'/%3E%3C/svg%3E") center/46px no-repeat}
-    nav b::before{content:"";display:inline-block;width:34px;height:34px;margin-right:10px;vertical-align:middle;border-radius:10px;
-        background:#6366f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12'/%3E%3C/svg%3E") center/24px no-repeat}
 }

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+    <path d="M70 250C60 120 190 40 320 70s270 20 270 180-60 210-260 215S80 390 70 250Z" fill="#e8eeff"/>
+    <text x="320" y="62" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="46" font-weight="800" fill="#1e2a4a">Fitness</text>
+    <ellipse cx="320" cy="470" rx="280" ry="12" fill="#c5d2fa"/>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <!-- woman: overhead dumbbells -->
+        <path d="M190 320 165 390 150 456M205 320l30 70 14 66" stroke="#1e2a6b" stroke-width="26"/>
+        <path d="M140 462h26M246 462h26" stroke="#3b5bdb" stroke-width="16"/>
+        <path d="M168 225 130 185 135 130M228 225l40-40-5-55" stroke="#e8a887" stroke-width="17"/>
+        <path d="M198 228v82" stroke="#f59f00" stroke-width="56"/>
+        <path d="M112 128h46M240 128h46" stroke="#1e2a4a" stroke-width="9"/>
+        <path d="M112 114v28M158 114v28M240 114v28M286 114v28" stroke="#3b5bdb" stroke-width="13"/>
+        <!-- man: lunge with kettlebell -->
+        <path d="M430 325 380 372 385 452M445 325l50 75 62 45" stroke="#1e2a6b" stroke-width="28"/>
+        <path d="M370 462h30M556 452l14 12" stroke="#1e2a4a" stroke-width="17"/>
+        <path d="M434 232 405 290 405 335M466 232l32 55 2 48" stroke="#d9956f" stroke-width="18"/>
+        <path d="M448 232l-8 80" stroke="#3b5bdb" stroke-width="62"/>
+        <path d="M392 352q13-24 26 0" stroke="#1e2a4a" stroke-width="7"/>
+    </g>
+    <circle cx="405" cy="368" r="20" fill="#1e2a4a"/>
+    <circle cx="198" cy="170" r="27" fill="#e8a887"/>
+    <path d="M170 172c-4-40 52-48 58-10-18 4-34-4-42-14-2 10-8 18-16 24Z" fill="#2b2140"/>
+    <circle cx="226" cy="148" r="13" fill="#2b2140"/>
+    <circle cx="452" cy="174" r="28" fill="#d9956f"/>
+    <path d="M424 170c0-38 58-44 58-6-16-12-40-12-58 6Z" fill="#1e2a4a"/>
+    <circle cx="310" cy="430" r="36" fill="#f59f00"/>
+    <path d="M282 420q28 16 56 0M284 446q26-14 52 0" stroke="#fff" stroke-width="4" fill="none"/>
+    <path d="M590 420c-30-10-34-50-20-64 20 14 30 40 20 64Zm4 0c0-30 18-48 36-50 2 24-12 46-36 50Z" fill="#5c7cfa"/>
+    <path d="M572 420h44l-7 44h-30Z" fill="#3b5bdb"/>
+</svg>
